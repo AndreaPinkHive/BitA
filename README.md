@@ -3,8 +3,8 @@
 Asistente conversacional desarrollado en **LucidBot** para consultar cotizaciones vigentes de Bitcoin (BTC) y Ethereum (ETH), acompañar solicitudes simuladas de compra en pesos colombianos (COP), validar comprobantes mediante pipeline y registrar operaciones verificadas en Google Sheets.
 
 ## Enlaces en Vivo (GitHub Pages)
-* **Portal Cliente:** `https://github.io`
-* **Portal Administrador:** `https://github.io`
+* **Portal Cliente:** `https://andreapinkhive.github.io/BitA/portals/cliente.html`
+* **Portal Administrador:** `https://andreapinkhive.github.io/BitA/portals/admin.html`
 
 ## Arquitectura y Funcionalidades
 * **Agente IA (BitA):** Comprensión de lenguaje natural, agrupación de mensajes consecutivos (buffer de 5 segundos) y ejecución dinámica de herramientas según la intención del usuario.
