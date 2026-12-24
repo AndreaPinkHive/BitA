@@ -2,6 +2,26 @@
 
 Asistente conversacional desarrollado en **LucidBot** para consultar cotizaciones vigentes de Bitcoin (BTC) y Ethereum (ETH), acompañar solicitudes simuladas de compra en pesos colombianos (COP), validar comprobantes mediante pipeline y registrar operaciones verificadas en Google Sheets.
 
+# BitA — Asistente Conversacional de Criptomonedas
+
+> [!IMPORTANT]
+> **💡 LECTURA RECOMENDADA ANTES DE PROBAR — Arquitectura Dual-Portal (`cliente.html` + `admin.html`):**
+> Ante la ausencia de un canal de WhatsApp Business para recibir notificaciones salientes en entorno de pruebas, este proyecto resuelve la comunicación cliente–asesor en tiempo real mediante **dos portales web sincronizados** a través de la API REST de LucidBot (`?ref=admin` + `send_content`).
+> 👉 **[Lee aquí la explicación técnica completa del hallazgo (`docs/arquitectura/dual-portal.md`)](./docs/arquitectura/dual-portal.md)**
+
+---
+
+> [!TIP]
+> **Orden recomendado para probar en vivo:** Abre primero el **Portal Administrador** en una pestaña normal (para vincular dinámicamente la sesión del asesor en `{{IdAdminActivo}}`) y luego abre el **Portal Cliente** en una ventana de incógnito.
+
+---
+
+## 📚 Índice de Documentación Técnica
+* **[Arquitectura Dual-Portal (`dual-portal.md`)](./docs/arquitectura/dual-portal.md):** Cómo funciona la emulación multicanal cliente–asesor en tiempo real sin WhatsApp.
+* **[Flujos y Agente IA (`flujos-y-agente.md`)](./docs/arquitectura/flujos-y-agente.md):** Configuración de **BitA**, prompt del sistema, herramientas dinámicas, variables y diagrama completo de flujos.
+* **[Integraciones y Automatización (`api-pipeline-sheets.md`)](./docs/integraciones/api-pipeline-sheets.md):** Cotizaciones en tiempo real, endpoint `send_content`, Pipeline de comprobantes y registro sin duplicados en Google Sheets.
+* **[Pruebas y Decisiones Técnicas (`pruebas-y-decisiones.md`)](./docs/calidad/pruebas-y-decisiones.md):** Validaciones end-to-end, manejo de audios en Webchat, recordatorios por inactividad y optimización de cupos.
+
 ## Enlaces en Vivo (GitHub Pages)
 * **Portal Cliente:** `https://andreapinkhive.github.io/BitA/portals/cliente.html`
 * **Portal Administrador:** `https://andreapinkhive.github.io/BitA/portals/admin.html`
