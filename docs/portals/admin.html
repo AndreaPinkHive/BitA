@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitA | Consola de Validación Admin</title>
+  <style>
+    :root {
+      --bg: #0b090e;
+      --card: #15111a;
+      --border: #2a2132;
+      --primary: #c97b84;
+      --primary-light: #f2c4be;
+      --text: #faf6f7;
+      --muted: #b5a7af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top left, #1c1321 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(21, 17, 26, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 0.55rem; }
+    .role-tag {
+      background: rgba(201, 123, 132, 0.16);
+      color: var(--primary-light);
+      border: 1px solid rgba(201, 123, 132, 0.4);
+      padding: 0.25rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .sidebar h2 { font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--primary-light); }
+    .sidebar p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1.25rem; }
+    .alert-box {
+      background: rgba(229, 178, 153, 0.1);
+      border: 1px solid rgba(229, 178, 153, 0.3);
+      color: #f3d2c1;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .alert-box strong { color: var(--primary-light); }
+    .chat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(201, 123, 132, 0.08);
+      height: 640px;
+    }
+    #bita-admin-chat { width: 100%; height: 100%; }
+    #bita-admin-chat iframe { width: 100% !important; height: 100% !important; border: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🛡️ Bit<span style="color: var(--primary);">A</span> <span style="font-weight: 500; font-size: 1rem; color: var(--muted);">· Tesorería & Auditoría</span></div>
+    <span class="role-tag">ROL: ADMINISTRADOR</span>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <h2>Panel de Aprobación de Pagos</h2>
+      <p>En esta terminal recibirás en tiempo real las notificaciones JSON con los datos de compra y el enlace del comprobante enviado por cada cliente.</p>
+      <div class="alert-box">
+        <strong>Instrucciones de operación:</strong><br/>
+        1. Revisa el monto en COP y abre el enlace del comprobante.<br/>
+        2. Haz clic en <strong>APROBAR</strong> para mover la oportunidad en el CRM, registrar en Google Sheets y notificar al cliente.<br/>
+        3. Si abres esta consola desde un navegador nuevo, escribe <strong>ACTIVAR ADMIN</strong> para vincular esta sesión como receptora de alertas.
+      </div>
+    </aside>
+
+    <section class="chat-card">
+      <div id="bita-admin-chat"></div>
+    </section>
+  </main>
+
+   <script src="https://panel.lucidbot.co/webchat/plugin.js?v=6"></script>
+ <script>
+    ktt10.setup({
+      id: "Hf6xg1rP3ZKSUUKD",
+      accountId: "1940731",
+      color: "#ff4d8d",
+      ref: "admin"
+    });
+  </script>
+
+</body>
+</html>

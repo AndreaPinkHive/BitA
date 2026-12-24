@@ -1,0 +1,84 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background: #f4f5f7;
+    color: #263238;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.receipt-input,
+.receipt-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    border: 1px solid #ccd2d8;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #315c9b;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #244777;
+    }
+
+.receipt-section {
+    text-align: center;
+}
+
+#receipt {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #d9dee5;
+    text-align: left;
+}
+
+    #receipt h2 {
+        text-align: center;
+        margin-top: 0;
+    }
+
+.receipt-warning {
+    margin-top: 25px;
+    padding: 12px;
+    border: 1px dashed #c58a36;
+    color: #95651e;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+}

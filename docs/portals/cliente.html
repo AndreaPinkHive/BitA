@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitA | Compra de Criptomonedas en Pesos</title>
+  <style>
+    :root {
+      --bg: #0d0b10;
+      --card: #17131c;
+      --border: #2c2334;
+      --primary: #d48c94;
+      --primary-light: #f2c4be;
+      --primary-glow: rgba(212, 140, 148, 0.18);
+      --text: #faf6f7;
+      --muted: #b8aab2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1d1522 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(23, 19, 28, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; letter-spacing: 0.4px; }
+    .badge {
+      background: var(--primary-glow);
+      color: var(--primary-light);
+      border: 1px solid rgba(212, 140, 148, 0.35);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+    .info-panel h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 30%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .info-panel p { color: var(--muted); line-height: 1.6; margin-bottom: 1.75rem; }
+    .steps { display: grid; gap: 1rem; }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .step:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .step-num {
+      background: linear-gradient(135deg, var(--primary) 0%, #b86f78 100%);
+      color: #140e14;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 0.25rem; color: var(--primary-light); }
+    .step p { font-size: 0.88rem; margin: 0; color: var(--muted); }
+    .chat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(212, 140, 148, 0.08);
+      height: 640px;
+      display: flex;
+      flex-direction: column;
+    }
+    #bita-cliente-chat { width: 100%; height: 100%; }
+    #bita-cliente-chat iframe { width: 100% !important; height: 100% !important; border: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">₿ Bit<span style="color: var(--primary);">A</span></div>
+    <span class="badge">● Cotización TRM en tiempo real</span>
+  </header>
+
+  <main>
+    <section class="info-panel">
+      <h1>Compra criptomonedas en pesos colombianos con BitA</h1>
+      <p>Cotiza Bitcoin (BTC), Ethereum (ETH) con tasa de cambio en vivo y valida tu transferencia directamente con nuestro asistente inteligente.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Elige tu criptomoneda y monto</h3>
+            <p>Indica en el chat qué activo deseas adquirir y la cantidad exacta para calcular el total en COP.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Completa tus datos de titular</h3>
+            <p>Ingresa tu nombre completo, cédula y correo electrónico para asociar tu orden de compra.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Sube tu comprobante de pago</h3>
+            <p>Adjunta la captura de tu transferencia. Nuestro equipo validará el pago y te notificará por este mismo chat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card">
+      <div id="bita-cliente-chat"></div>
+    </section>
+  </main>
+
+<script src="https://panel.lucidbot.co/webchat/plugin.js?v=6"></script>
+ <script>
+    ktt10.setup({
+      id: "Hf6xg1rP3ZKSUUKD",
+      accountId: "1940731",
+      color: "#d48c94"
+    });
+  </script>
+</body>
+</html>

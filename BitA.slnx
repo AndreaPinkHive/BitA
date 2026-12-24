@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Tools/">
+    <Project Path="src/Tools/MockReceiptGenerator/MockReceiptGenerator.csproj" />
+  </Folder>
+</Solution>

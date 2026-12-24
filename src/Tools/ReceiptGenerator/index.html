@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitA - Comprobante de compra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Generador de comprobantes BitA</h1>
+
+        <section class="receipt-input">
+            <h2>Datos de la compra</h2>
+            <textarea id="receiptText"
+                      placeholder="Pega aquí la información de la compra..."></textarea>
+
+            <button id="generateButton">Generar comprobante</button>
+        </section>
+
+        <section id="receiptSection" class="receipt-section" hidden>
+            <div id="receipt">
+                <!-- Aquí mostraremos el comprobante -->
+            </div>
+
+            <button id="saveButton">Guardar comprobante</button>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
