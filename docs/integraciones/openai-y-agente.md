@@ -60,13 +60,18 @@ En **Centro de IA > Herramientas de IA > Funciones de IA**, se definieron y asoc
 
 ---
 
-## 4. Aclaración Arquitectónica: Funciones de IA (*Function Calling*) vs. Disparadores de IA (*AI Triggers*)
+## 4. Nota de Arquitectura y Trazabilidad: Funciones de IA (*Function Calling*) vs. Disparadores de IA
 
-Para garantizar total claridad técnica durante la auditoría de la plataforma, se documenta explícitamente cómo gestiona **LucidBot** el registro interno de las herramientas de un agente frente a los disparadores autónomos:
+Para garantizar total transparencia en la auditoría técnica del proyecto, se documenta la evolución del diseño de enrutamiento con inteligencia artificial y el comportamiento interno de **LucidBot**:
 
-1. **Restricción de la Prueba:** Las especificaciones técnicas del proyecto prohíben el uso de **Disparadores de IA (*AI Triggers*)** autónomos que intercepten mensajes de forma global antes de los flujos, exigiendo que la orquestación se realice de manera controlada.
-2. **Comportamiento Interno de LucidBot al Registrar Funciones de IA:** En la arquitectura de LucidBot (UChat), cada vez que se crea una **Función de IA** dentro de **Centro de IA > Herramientas de IA > Funciones de IA** y se vincula a un agente (`BitA`), la plataforma genera automáticamente un registro de enlace en la vista de disparadores de IA para mapear qué flujo debe ejecutarse cuando el modelo de OpenAI devuelve una llamada a función (*tool_call*).
-3. **Verificación de Cumplimiento:**
-   * En este proyecto **no existe ningún Disparador de IA autónomo** escuchando mensajes entrantes por fuera del agente.
-   * Toda la lógica de IA está encapsulada exclusivamente dentro del agente **`BitA`**, el cual solo se activa cuando el flujo **`Bienvenida`** alcanza el bloque **`IniciarIA`**.
-   * Las 3 entradas visibles (`MenuDivisas`, `TransferenciaHumana` y `ConsultarPrecio`) corresponden únicamente a los enlaces técnicos generados automáticamente por LucidBot para soportar las **Funciones de IA (*Function Calling*)** invocadas por **`BitA`**.
+1. **Decisión de Diseño Inicial (Encapsulamiento en Agente):**
+   * Ante la directriz inicial de evitar disparadores convencionales autónomos en favor de una arquitectura controlada por contenido dinámico JSON y flujos explícitos, se centralizó toda la comprensión del lenguaje natural dentro del Agente **`BitA`** (invocado únicamente desde el bloque **`IniciarIA`** del flujo **`Bienvenida`**).
+   * Para conectar las decisiones del modelo con los subflujos operativos (`Divisa`, `ConsultaPrecios` y `TransferirHumano`), se implementaron **Funciones de IA (*Function Calling*)** desde el módulo independiente **Centro de IA > Herramientas de IA > Funciones de IA** (`MenuDivisas`, `ConsultarPrecio` y `TransferenciaHumana`).
+2. **Comportamiento Interno de LucidBot (Acoplamiento de Herramientas):**
+   * Tras precisarse posteriormente que la restricción aplicaba específicamente a *Disparadores de IA*, se constató a nivel de plataforma que **LucidBot** unifica internamente ambos mecanismos: cada *Función de IA* creada en el Centro de IA genera automáticamente un registro de enlace en la vista de disparadores de IA para resolver la llamada a función (*tool_call*) hacia su flujo destino.
+3. **Criterio de Estabilidad en Entrega:**
+   * A nivel funcional, la arquitectura mantiene el principio de **cero disparadores autónomos globales** interceptando mensajes fuera de contexto; toda ejecución sigue gobernada exclusivamente por el Agente **`BitA`**.
+   * Una vez verificada la estabilidad integral de los 15 flujos, las integraciones API y la sincronización en tiempo real entre portales, se optó por conservar la implementación de *Function Calling* sin refactorizaciones tardías que pudieran comprometer la integridad operativa del sistema ya probado.
+
+
+

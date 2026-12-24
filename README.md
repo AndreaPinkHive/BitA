@@ -8,7 +8,7 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 > **💡 LECTURA RECOMENDADA ANTES DE PROBAR — Arquitectura Dual-Portal (`cliente.html` + `admin.html`):**
 > Ante la ausencia de un canal de WhatsApp Business para recibir notificaciones salientes en entorno de pruebas, este proyecto resuelve la comunicación cliente–asesor en tiempo real mediante **dos portales web sincronizados** a través de la API REST de LucidBot (`?ref=admin` + `send_content`).
 
-> ## Enlaces en Vivo (GitHub Pages)
+## Enlaces en Vivo (GitHub Pages)
 * **Portal Cliente:** `https://andreapinkhive.github.io/BitA/portals/cliente.html`
 * **Portal Administrador:** `https://andreapinkhive.github.io/BitA/portals/admin.html`
 
@@ -16,10 +16,10 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 
 ---
 > [!NOTE]
-> **ℹ️ Nota Técnica para Auditoría — Funciones de IA (`BitA`) vs. Disparadores de IA:**
-> En cumplimiento estricto de las reglas del proyecto, **no se utilizan Disparadores de IA (*AI Triggers*) autónomos**; toda la inteligencia artificial opera controlada dentro del Agente **`BitA`** (invocado desde el flujo `Bienvenida`). Las 3 entradas que LucidBot muestra en la vista de disparadores de IA (`MenuDivisas`, `TransferenciaHumana` y `ConsultarPrecio`) corresponden únicamente al enlace técnico que la plataforma genera de forma automática al registrar **Funciones de IA (*Function Calling*)** cada vez que se crea una **Función de IA** dentro de **Centro de IA > Herramientas de IA > Funciones de IA** y se vincula a un agente (`BitA`).
-> No se está usando inteligencia artificial externa para que haga el trabajo de BitA, BitA está entendiendo la intención del usuario gracias a la IA.
-> 👉 **[Ver explicación detallada en `docs/integraciones/openai-y-agente.md`](./docs/integraciones/openai-y-agente.md)**
+> **ℹ️ Nota de Arquitectura y Trazabilidad — Orquestación de IA en `BitA`:**
+> Durante el desarrollo, la arquitectura de IA se diseñó encapsulando toda la lógica conversacional dentro del Agente **`BitA`** (invocado desde `Bienvenida`) y conectándolo con los flujos deterministas mediante **Funciones de IA (*Function Calling*)** configuradas en el Centro de IA. Tras la aclaración posterior sobre la restricción de *Disparadores de IA*, se verificó que **LucidBot** mapea internamente las *Funciones de IA* de un agente dentro de la misma vista de disparadores para enlazar cada *tool_call* con su flujo destino. Dado que el ecosistema ya se encontraba validado end-to-end y sin disparadores autónomos globales, se mantuvo esta estructura para preservar la estabilidad e integridad de los flujos.
+> 👉 **[Ver detalle técnico en `docs/integraciones/openai-y-agente.md`](./docs/integraciones/openai-y-agente.md)**
+
 
 > [!TIP]
 > **Orden recomendado para probar en vivo:** Abre primero el **Portal Administrador** en una pestaña normal (para vincular dinámicamente la sesión del asesor en `{{IdAdminActivo}}`) y luego abre el **Portal Cliente** en una ventana de incógnito.
