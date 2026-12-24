@@ -10,6 +10,11 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 > 👉 **[Lee aquí la explicación técnica completa del hallazgo (`docs/arquitectura/dual-portal.md`)](./docs/arquitectura/dual-portal.md)**
 
 ---
+> [!NOTE]
+> **ℹ️ Nota Técnica para Auditoría — Funciones de IA (`BitA`) vs. Disparadores de IA:**
+> En cumplimiento estricto de las reglas del proyecto, **no se utilizan Disparadores de IA (*AI Triggers*) autónomos**; toda la inteligencia artificial opera controlada dentro del Agente **`BitA`** (invocado desde el flujo `Bienvenida`). Las 3 entradas que LucidBot muestra en la vista de disparadores de IA (`MenuDivisas`, `TransferenciaHumana` y `ConsultarPrecio`) corresponden únicamente al enlace técnico que la plataforma genera de forma automática al registrar **Funciones de IA (*Function Calling*)** cada vez que se crea una **Función de IA** dentro de **Centro de IA > Herramientas de IA > Funciones de IA** y se vincula a un agente (`BitA`).
+> No se está usando inteligencia artificial externa para que haga el trabajo de BitA, BitA está entendiendo la intención del usuario gracias a la IA.
+> 👉 **[Ver explicación detallada en `docs/integraciones/openai-y-agente.md`](./docs/integraciones/openai-y-agente.md)**
 
 > [!TIP]
 > **Orden recomendado para probar en vivo:** Abre primero el **Portal Administrador** en una pestaña normal (para vincular dinámicamente la sesión del asesor en `{{IdAdminActivo}}`) y luego abre el **Portal Cliente** en una ventana de incógnito.
