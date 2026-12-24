@@ -7,6 +7,11 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 > [!IMPORTANT]
 > **💡 LECTURA RECOMENDADA ANTES DE PROBAR — Arquitectura Dual-Portal (`cliente.html` + `admin.html`):**
 > Ante la ausencia de un canal de WhatsApp Business para recibir notificaciones salientes en entorno de pruebas, este proyecto resuelve la comunicación cliente–asesor en tiempo real mediante **dos portales web sincronizados** a través de la API REST de LucidBot (`?ref=admin` + `send_content`).
+
+> ## Enlaces en Vivo (GitHub Pages)
+* **Portal Cliente:** `https://andreapinkhive.github.io/BitA/portals/cliente.html`
+* **Portal Administrador:** `https://andreapinkhive.github.io/BitA/portals/admin.html`
+
 > 👉 **[Lee aquí la explicación técnica completa del hallazgo (`docs/arquitectura/dual-portal.md`)](./docs/arquitectura/dual-portal.md)**
 
 ---
@@ -22,14 +27,18 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 ---
 
 ## 📚 Índice de Documentación Técnica
-* **[Arquitectura Dual-Portal (`dual-portal.md`)](./docs/arquitectura/dual-portal.md):** Cómo funciona la emulación multicanal cliente–asesor en tiempo real sin WhatsApp.
-* **[Flujos y Agente IA (`flujos-y-agente.md`)](./docs/arquitectura/flujos-y-agente.md):** Configuración de **BitA**, prompt del sistema, herramientas dinámicas, variables y diagrama completo de flujos.
-* **[Integraciones y Automatización (`api-pipeline-sheets.md`)](./docs/integraciones/api-pipeline-sheets.md):** Cotizaciones en tiempo real, endpoint `send_content`, Pipeline de comprobantes y registro sin duplicados en Google Sheets.
-* **[Pruebas y Decisiones Técnicas (`pruebas-y-decisiones.md`)](./docs/calidad/pruebas-y-decisiones.md):** Validaciones end-to-end, manejo de audios en Webchat, recordatorios por inactividad y optimización de cupos.
 
-## Enlaces en Vivo (GitHub Pages)
-* **Portal Cliente:** `https://andreapinkhive.github.io/BitA/portals/cliente.html`
-* **Portal Administrador:** `https://andreapinkhive.github.io/BitA/portals/admin.html`
+### Arquitectura del Sistema
+* **[Arquitectura Dual-Portal (`dual-portal.md`)](./docs/arquitectura/dual-portal.md):** Explicación técnica detallada de la emulación multicanal cliente–asesor en tiempo real sin WhatsApp (`cliente.html` + `admin.html`).
+* **[Flujos y Agente IA (`flujos-y-agente.md`)](./docs/arquitectura/flujos-y-agente.md):** Diagrama general end-to-end y documentación paso a paso de los 15 flujos modulares en LucidBot.
+
+### Integraciones y Automatización
+* **[OpenAI y Agente `BitA` (`openai-y-agente.md`)](./docs/integraciones/openai-y-agente.md):** Configuración de OpenAI, *System Prompt*, transcripción de audio entrante en Webchat y aclaración técnica sobre Funciones de IA vs. Disparadores de IA.
+* **[APIs Externas e Internas (`apis.md`)](./docs/integraciones/apis.md):** Integración encadenada con **CoinGecko**, **`upper_case`**, **CurrencyFreaks** y consumo de la API REST de **LucidBot** (`/send_content` con `omnichannel`).
+* **[Pipeline y Google Sheets (`pipeline-y-sheets.md`)](./docs/integraciones/pipeline-y-sheets.md):** Gestión de etapas CRM, desencadenador de arrastre manual en Kanban y registro idempotente sin duplicados en Google Sheets.
+
+### Calidad y Decisiones Técnicas
+* **[Pruebas y Decisiones (`pruebas-y-decisiones.md`)](./docs/calidad/pruebas-y-decisiones.md):** Matriz de pruebas funcionales E2E verificadas y justificación de decisiones de UX y arquitectura.
 
 ## Arquitectura y Funcionalidades
 * **Agente IA (BitA):** Comprensión de lenguaje natural, agrupación de mensajes consecutivos (buffer de 5 segundos) y ejecución dinámica de herramientas según la intención del usuario.
