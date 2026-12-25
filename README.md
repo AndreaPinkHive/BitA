@@ -17,8 +17,10 @@ Asistente conversacional desarrollado en **LucidBot** para consultar cotizacione
 ---
 > [!NOTE]
 > **ℹ️ Nota de Arquitectura y Trazabilidad — Orquestación de IA en `BitA`:**
-> Durante el desarrollo, la arquitectura de IA se diseñó encapsulando toda la lógica conversacional dentro del Agente **`BitA`** (invocado desde `Bienvenida`) y conectándolo con los flujos deterministas mediante **Funciones de IA (*Function Calling*)** configuradas en el Centro de IA. Tras la aclaración posterior sobre la restricción de *Disparadores de IA*, se verificó que **LucidBot** mapea internamente las *Funciones de IA* de un agente dentro de la misma vista de disparadores para enlazar cada *tool_call* con su flujo destino. Dado que el ecosistema ya se encontraba validado end-to-end y sin disparadores autónomos globales, se mantuvo esta estructura para preservar la estabilidad e integridad de los flujos.
-> 👉 **[Ver detalle técnico en `docs/integraciones/openai-y-agente.md`](./docs/integraciones/openai-y-agente.md)**
+> Durante el desarrollo, la inteligencia artificial se encapsuló dentro del Agente **`BitA`** (invocado desde `Bienvenida`) conectándolo con los flujos deterministas mediante **Funciones de IA (*Function Calling*)** desde el Centro de IA. Tras precisarse posteriormente la restricción sobre *Disparadores de IA*, se constató que **LucidBot** mapea internamente las *Funciones de IA* dentro de la misma vista de disparadores para resolver cada *tool_call*.
+> Solución Alternativa:
+Como alternativa arquitectónica —basada en experiencia previa implementando flujos transaccionales con motores NLU como **Dialogflow** mediante clasificación explícita de intenciones (*intents*) y palabras clave—, es totalmente viable desacoplar las herramientas haciendo que OpenAI clasifique la intención en una variable de contexto (`INTENT_DIVISAS` / `INTENT_HUMANO`) y enrutar mediante bloques **Condicionales** dentro del flujo, dejando la vista de disparadores completamente vacía. Por restricción de tiempo en la ventana de cierre, se priorizó conservar la arquitectura ya validada end-to-end para garantizar la estabilidad operativa del sistema.
+> 👉 **[Ver diseño técnico completo de la alternativa en `docs/integraciones/openai-y-agente.md`](./docs/integraciones/openai-y-agente.md)**
 
 
 > [!TIP]

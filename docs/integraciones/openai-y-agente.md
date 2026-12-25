@@ -60,18 +60,25 @@ En **Centro de IA > Herramientas de IA > Funciones de IA**, se definieron y asoc
 
 ---
 
-## 4. Nota de Arquitectura y Trazabilidad: Funciones de IA (*Function Calling*) vs. Disparadores de IA
+## 4. Nota de Arquitectura y Trazabilidad: Funciones de IA (*Function Calling*) vs. Enrutamiento por Intenciones (*Intents*)
 
-Para garantizar total transparencia en la auditoría técnica del proyecto, se documenta la evolución del diseño de enrutamiento con inteligencia artificial y el comportamiento interno de **LucidBot**:
+Para garantizar total transparencia en la auditoría técnica del proyecto, se documenta la evolución del diseño de enrutamiento con inteligencia artificial, el comportamiento interno de **LucidBot** y la arquitectura alternativa planteada:
 
-1. **Decisión de Diseño Inicial (Encapsulamiento en Agente):**
-   * Ante la directriz inicial de evitar disparadores convencionales autónomos en favor de una arquitectura controlada por contenido dinámico JSON y flujos explícitos, se centralizó toda la comprensión del lenguaje natural dentro del Agente **`BitA`** (invocado únicamente desde el bloque **`IniciarIA`** del flujo **`Bienvenida`**).
-   * Para conectar las decisiones del modelo con los subflujos operativos (`Divisa`, `ConsultaPrecios` y `TransferirHumano`), se implementaron **Funciones de IA (*Function Calling*)** desde el módulo independiente **Centro de IA > Herramientas de IA > Funciones de IA** (`MenuDivisas`, `ConsultarPrecio` y `TransferenciaHumana`).
-2. **Comportamiento Interno de LucidBot (Acoplamiento de Herramientas):**
-   * Tras precisarse posteriormente que la restricción aplicaba específicamente a *Disparadores de IA*, se constató a nivel de plataforma que **LucidBot** unifica internamente ambos mecanismos: cada *Función de IA* creada en el Centro de IA genera automáticamente un registro de enlace en la vista de disparadores de IA para resolver la llamada a función (*tool_call*) hacia su flujo destino.
-3. **Criterio de Estabilidad en Entrega:**
-   * A nivel funcional, la arquitectura mantiene el principio de **cero disparadores autónomos globales** interceptando mensajes fuera de contexto; toda ejecución sigue gobernada exclusivamente por el Agente **`BitA`**.
-   * Una vez verificada la estabilidad integral de los 15 flujos, las integraciones API y la sincronización en tiempo real entre portales, se optó por conservar la implementación de *Function Calling* sin refactorizaciones tardías que pudieran comprometer la integridad operativa del sistema ya probado.
+### A. Implementación Actual y Comportamiento Interno de LucidBot
+1. **Encapsulamiento en el Agente `BitA`:** Ante la directriz inicial de evitar disparadores convencionales autónomos en favor de una orquestación controlada por flujos explícitos y contenido dinámico JSON, se centralizó toda la comprensión del lenguaje natural dentro del Agente **`BitA`** (invocado únicamente desde el bloque **`IniciarIA`** del flujo **`Bienvenida`**).
+2. **Acoplamiento de Herramientas (*Function Calling*):** Para conectar las decisiones del modelo con los subflujos operativos (`Divisa`, `ConsultaPrecios` y `TransferirHumano`), se crearon **Funciones de IA** en **Centro de IA > Herramientas de IA > Funciones de IA** (`MenuDivisas`, `ConsultarPrecio` y `TransferenciaHumana`). Al vincular dichas funciones a un agente, **LucidBot** genera automáticamente un registro de enlace en la vista de disparadores de IA para mapear cada *tool_call* del modelo con su flujo destino.
+
+### B. Propuesta Arquitectónica Alternativa: Clasificación Explícita de Intenciones (*Intents*) y Enrutamiento Condicional
+Con base en experiencia previa diseñando asistentes transaccionales en motores NLU como **Dialogflow** (donde el control de procesos complejos de compra y reserva se gobierna mediante detección de intenciones —*intents*—, entidades y evaluación de palabras clave sin depender de disparadores globales), se definió una arquitectura alternativa 100% libre de registros en la vista de disparadores de IA:
+
+1. **Desacoplamiento de Herramientas del Agente:** Se eliminan las **Funciones de IA** del Centro de IA, dejando la pestaña de disparadores de IA completamente vacía (`0` registros).
+2. **Clasificación Estructurada de Intenciones (*Intent Detection*):** En el flujo **`Bienvenida`**, la acción nativa de **OpenAI ChatGPT** evalúa la entrada del usuario (`{{last_input}}`) y responde con una etiqueta de intención normalizada y parámetros delimitados dentro de una variable de contacto (`{{IntencionIA}}`):
+   * **`INTENT_HUMANO`:** Activada ante palabras clave o expresiones de escalamiento (*"asesor"*, *"persona"*, *"agente"*, *"ayuda humana"*, *"soporte"*, frustración o reclamos), extrayendo el resumen en `{{motivoTransferencia}}`.
+   * **`INTENT_COTIZAR` / `INTENT_COMPRAR`:** Activada ante consultas de precio, mención de activos (`BTC`, `ETH`, `Bitcoin`, `Ethereum`), divisas (`COP`, `USD`, `EUR`) o el saludo inicial con el nombre del usuario.
+3. **Control de Flujo Determinista mediante Bloques Condicionales:** Inmediatamente después de la respuesta del modelo, un bloque **Condicional** dentro de **`Bienvenida`** evalúa el valor de `{{IntencionIA}}` y ejecuta **`Iniciar Paso Externo`** hacia **`TransferirHumano`** o **`Divisa`**, replicando la máquina de estados determinista de un motor de *intents* clásico sin requerir *tool_calls* vinculados a disparadores.
+
+### C. Criterio de Estabilidad en la Entrega
+Dado que el ecosistema completo de 15 flujos, las integraciones con CoinGecko y CurrencyFreaks, el Pipeline, Google Sheets y la sincronización en tiempo real Dual-Portal ya se encontraban probados y estables al momento de precisarse el alcance sobre disparadores de IA, por restricción de tiempo en el cierre de entrega se optó por mantener la arquitectura validada end-to-end, dejando documentada esta alternativa lista para su eventual refactorización.
 
 
 
